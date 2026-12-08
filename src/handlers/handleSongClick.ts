@@ -48,7 +48,15 @@ export const handleSongClick = async (
 
   const setting = getFakebookSetting(canonicalSlug);
   if (setting) {
-    const response = await fetch(fakebookMidiPath(canonicalSlug));
+    const midiUrl = fakebookMidiPath(canonicalSlug, setting.sha256);
+    const digest = setting.sha256.replace(/../g, (hexByte) =>
+      String.fromCharCode(parseInt(hexByte, 16)),
+    );
+    const request: RequestInit = { cache: "no-store", integrity: `sha256-${btoa(digest)}` };
+    // Fetch rejects an integrity mismatch, including a stale CDN response.
+    const response = await fetch(midiUrl, request).catch(() =>
+      fetch(`${midiUrl}&retry=${Date.now()}`, request),
+    );
     if (!response.ok)
       throw new Error(`Could not load ${setting.title} (${response.status}).`);
     const bytes = await response.arrayBuffer();

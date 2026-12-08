@@ -1180,7 +1180,7 @@ class App extends React.Component<RouteComponentProps, AppState> {
       `${process.env.PUBLIC_URL}/lakh-data/${encodeURIComponent(
         artist,
       )}/${encodeURIComponent(track)}`,
-      { signal },
+      { signal, cache: "no-store" },
     );
     if (!response.ok)
       throw new Error(`Could not load ${track} (${response.status}).`);

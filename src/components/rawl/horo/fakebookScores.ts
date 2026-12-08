@@ -10,6 +10,7 @@ export type FakebookSetting = {
   page: number;
   endPage: number;
   title: string;
+  sha256: string;
   titleBg?: string;
   source?: string;
   credit?: string;
@@ -32,7 +33,7 @@ const bySlug = new Map(
 
 export const getFakebookSetting = (slug: string) => bySlug.get(slug);
 
-export const fakebookMidiPath = (slug: string) =>
+export const fakebookMidiPath = (slug: string, sha256: string) =>
   `${process.env.PUBLIC_URL}/midi/Bulgarian_Fakebook/${encodeURIComponent(
     slug,
-  )}.mid`;
+  )}.mid?v=${sha256}`;

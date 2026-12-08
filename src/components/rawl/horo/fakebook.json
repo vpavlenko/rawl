@@ -11,9 +11,9 @@
     "meter": "7/8",
     "writtenBars": 28,
     "playbackBars": 48,
-    "noteAttacks": 348,
+    "noteAttacks": 655,
     "sourcePitchCenter": "B minor ↔ D major",
-    "sha256": "95fa13d1ab9376d618a85267a441eb8970fe5444675ba6d078a1e303218a09b6",
+    "sha256": "e38299f525243e02c816554f5cfb93f8b7f4f732ed92c6fc19237e9212ff1e16",
     "rhythmGrouping": {
       "1": [
         3,

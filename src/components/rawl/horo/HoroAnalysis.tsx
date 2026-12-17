@@ -8,7 +8,7 @@ import {
 import snapshot from "./corpus.json";
 import copy from "./copy.json";
 import HoroExcerpt from "./HoroExcerpt";
-import { getCatalogGrouping } from "../scoreRhythmGrouping";
+import { getCatalogGrouping } from "./horoGrouping";
 import "./horoAnalysis.css";
 
 type Region = {

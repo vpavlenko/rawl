@@ -58,7 +58,7 @@ import {
 import { getSectionAnchors, getSectionAnchorShiftTarget, setSectionAnchor } from "./sectionAnchors";
 import { repeatSectionModulations } from "./repeatSectionModulations";
 import { getRhythmGrouping } from "./rhythmGrouping";
-import { applyHoroGrouping } from "./horo/horoGrouping";
+import { applyScoreRhythmGrouping } from "./scoreRhythmGrouping";
 import { findFirstPhraseStart, findTonic } from "./autoAnalysis";
 import { analyzeHarmony, HarmonyResult } from "../../harmony/harmony";
 import { loadIndexedHarmony } from "../../harmony/index";
@@ -211,7 +211,7 @@ const Rawl: React.FC<RawlProps> = ({
 
   const baseAnalysis = suppliedHarmonyAnalysis || ANALYSIS_STUB;
   const scoreDefaults = useMemo(
-    () => isCleanMode ? baseAnalysis : applyHoroGrouping(
+    () => isCleanMode ? baseAnalysis : applyScoreRhythmGrouping(
       baseAnalysis, slug, parsingResult.measuresAndBeats.measures.length - 1,
       parsingResult.displayOptions?.analysis?.rhythmGrouping,
     ),

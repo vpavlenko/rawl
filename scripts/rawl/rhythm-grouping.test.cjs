@@ -424,15 +424,15 @@ test("portable display grouping can replace the uniform beat count", () => {
 });
 
 test("embedded grouping fills absent saved rhythm and respects an explicit reset or manual grid", () => {
-  const { applyHoroGrouping } = require("../../src/components/rawl/horo/horoGrouping");
+  const { applyScoreRhythmGrouping } = require("../../src/components/rawl/scoreRhythmGrouping");
   const embedded = { 1: [2, 2, 3] };
   const analysis = { modulations: { 1: 0 }, comment: "saved" };
-  assert.deepEqual(applyHoroGrouping(analysis, "fakebook-score", 3, embedded), {
+  assert.deepEqual(applyScoreRhythmGrouping(analysis, "fakebook-score", 3, embedded), {
     ...analysis, rhythmGrouping: embedded,
   });
 
   const reset = { ...analysis, rhythmGrouping: { 1: [] } };
   const manual = { ...analysis, measures: { measureStarts: {}, beatsPerMeasure: { 1: 7 } } };
-  assert.equal(applyHoroGrouping(reset, "fakebook-score", 3, embedded), reset);
-  assert.equal(applyHoroGrouping(manual, "fakebook-score", 3, embedded), manual);
+  assert.equal(applyScoreRhythmGrouping(reset, "fakebook-score", 3, embedded), reset);
+  assert.equal(applyScoreRhythmGrouping(manual, "fakebook-score", 3, embedded), manual);
 });

@@ -1,6 +1,7 @@
-import type { Analysis, ManualMeasures } from "../analysis";
-import type { RhythmGrouping } from "../rhythmGrouping";
-import groupingData from "./grouping.json";
+import type { Analysis, ManualMeasures } from "./analysis";
+import type { RhythmGrouping } from "./rhythmGrouping";
+import horoGrouping from "./horo/grouping.json";
+import istanbulGrouping from "./istanbulRhythmGrouping.json";
 
 type CatalogGrouping = {
   measures: number;
@@ -8,7 +9,7 @@ type CatalogGrouping = {
   manual?: ManualMeasures;
 };
 
-const catalog: Record<string, CatalogGrouping> = groupingData;
+const catalog: Record<string, CatalogGrouping> = { ...horoGrouping, ...istanbulGrouping };
 
 const sameGrid = (actual?: ManualMeasures, reference?: ManualMeasures) =>
   actual === reference ||
@@ -23,7 +24,7 @@ export function getCatalogGrouping(slug: string): RhythmGrouping | undefined {
   return catalog[slug]?.groups;
 }
 
-export function applyHoroGrouping(
+export function applyScoreRhythmGrouping(
   analysis: Analysis,
   slug: string,
   measureCount: number,
